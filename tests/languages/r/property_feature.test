@@ -24,6 +24,12 @@ total <- 100
   x <- 1
 a <- 1 # see slot @
 foo <- 1
+a <- 1 # cost in $
+`foo` <- 1
+df$
+  `col 1`
+df$
+  `if`
 
 ----------------------------------------------------
 
@@ -166,7 +172,30 @@ foo <- 1
 
 	"\r\nfoo ",
 	["operator", "<-"],
-	["number", "1"]
+	["number", "1"],
+
+	"\r\na ",
+	["operator", "<-"],
+	["number", "1"],
+	["comment", "# cost in $"],
+
+	["identifier", [
+		["punctuation", "`"],
+		"foo",
+		["punctuation", "`"]
+	]],
+	["operator", "<-"],
+	["number", "1"],
+
+	"\r\ndf",
+	["operator", "$"],
+
+	["property", "`col 1`"],
+
+	"\r\ndf",
+	["operator", "$"],
+
+	["property", "`if`"]
 ]
 
 ----------------------------------------------------

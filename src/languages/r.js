@@ -4,7 +4,22 @@ export default {
 	grammar () {
 		const identBoundaryBefore = /(?<![.\p{L}\p{N}_])/u.source;
 		const identBoundaryAfter = /(?![.\p{L}\p{N}_])/u.source;
-		const syntacticIdent = /(?:\.(?!\d)|\p{L})[\p{L}\p{N}._]*/u.source;
+		const word = (/** @type {RegExp | string} */ re) =>
+			RegExp(
+				identBoundaryBefore +
+					(typeof re === 'string' ? re : re.source) +
+					identBoundaryAfter,
+				'u'
+			);
+		const booleanWords = /(?:FALSE|TRUE)/.source;
+		const ellipsisPattern = /\.\.(?:\.|\d+)/.source;
+		const specialNumbers = /(?:Inf|NaN)/.source;
+		const keywordWords =
+			/(?:NA|NA_character_|NA_complex_|NA_integer_|NA_real_|NULL|break|else|for|function|if|in|next|repeat|while)/
+				.source;
+		const reserved = `(?:${booleanWords}|${ellipsisPattern}|${specialNumbers}|${keywordWords})`;
+		const syntacticIdent =
+			`(?!${reserved}${identBoundaryAfter})` + /(?:\.(?!\d)|\p{L})[\p{L}\p{N}._]*/u.source;
 		const backtickIdent = /`(?:\\[\s\S]|[^\\`])+`/.source;
 		const anyIdent = `(?:${backtickIdent}|${identBoundaryBefore}${syntacticIdent})`;
 
@@ -28,59 +43,13 @@ export default {
 				pattern: /(['"])(?:\\[\s\S]|(?!\1)[^\\])*\1/,
 				greedy: true,
 			},
-			'boolean': RegExp(
-				identBoundaryBefore + /(?:FALSE|TRUE)/.source + identBoundaryAfter,
-				'u'
-			),
-			'ellipsis': {
-				pattern: RegExp(
-					identBoundaryBefore + /\.\.(?:\.|\d+)/.source + identBoundaryAfter,
-					'u'
-				),
-				alias: 'keyword',
-			},
-			'number': [
-				RegExp(identBoundaryBefore + /(?:Inf|NaN)/.source + identBoundaryAfter, 'u'),
-				// Hexadecimal literals (optional hex fraction and binary exponent p/P)
-				RegExp(
-					identBoundaryBefore +
-						/0[xX](?:[\da-fA-F]+(?:\.[\da-fA-F]*)?|\.[\da-fA-F]+)(?:[pP][+-]?\d+)?[iL]?/
-							.source +
-						identBoundaryAfter,
-					'u'
-				),
-				// Decimal literals (optional decimal exponent e/E)
-				RegExp(
-					identBoundaryBefore +
-						/(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?[iL]?/.source +
-						identBoundaryAfter,
-					'u'
-				),
-			],
-			'keyword': [
-				RegExp(
-					identBoundaryBefore +
-						/(?:NA|NA_character_|NA_complex_|NA_integer_|NA_real_|NULL|break|else|for|function|if|in|next|repeat|while)/
-							.source +
-						identBoundaryAfter,
-					'u'
-				),
-				// R 4.1+ shorthand lambda: \(x) x + 1
-				/\\(?=\s*\()/,
-			],
-			'placeholder': {
-				// R 4.2+ native pipe placeholder: _
-				pattern: RegExp(identBoundaryBefore + '_' + identBoundaryAfter, 'u'),
-				alias: 'keyword',
-			},
 			'namespace': {
 				pattern: RegExp(anyIdent + /(?=[\t ]*::)/.source, 'u'),
 				greedy: true,
 			},
 			'function-variable': {
 				pattern: RegExp(
-					anyIdent +
-						/(?=[\t ]*(?:<<?-|:=|=)\s*(?:function(?=\s*\()|\\(?=[\t ]*\()))/.source,
+					anyIdent + /(?=[\t ]*(?:<<?-|:=|=)\s*(?:function|\\)\s*\()/.source,
 					'u'
 				),
 				greedy: true,
@@ -94,7 +63,7 @@ export default {
 				{
 					// Same-line backticked property/slot: df$`if`, df$`a#b`
 					// Uses [\t ]* so lookbehind never crosses newlines out of comments ending in $ or @.
-					pattern: RegExp(/([$@][\t ]*)/.source + backtickIdent, 'u'),
+					pattern: RegExp(/([$@][\t ]*)/.source + backtickIdent),
 					lookbehind: true,
 					greedy: true,
 				},
@@ -120,6 +89,28 @@ export default {
 				pattern: /%[^%\r\n]*%/,
 				greedy: true,
 				alias: 'operator',
+			},
+			'boolean': word(booleanWords),
+			'ellipsis': {
+				pattern: word(ellipsisPattern),
+				alias: 'keyword',
+			},
+			'number': [
+				word(specialNumbers),
+				// Hexadecimal literals (optional hex fraction and binary exponent p/P)
+				word(/0[xX](?:[\da-fA-F]+(?:\.[\da-fA-F]*)?|\.[\da-fA-F]+)(?:[pP][+-]?\d+)?[iL]?/),
+				// Decimal literals (optional decimal exponent e/E)
+				word(/(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?[iL]?/),
+			],
+			'keyword': [
+				word(keywordWords),
+				// R 4.1+ shorthand lambda: \(x) x + 1
+				/\\(?=\s*\()/,
+			],
+			'placeholder': {
+				// R 4.2+ native pipe placeholder: _
+				pattern: word('_'),
+				alias: 'keyword',
 			},
 			// Includes R 4.1+ |> pipe, experimental => pipe-bind (_R_USE_PIPEBIND_), :=, :::, **, and ?
 			'operator': /->{0,2}|<(?:=|<?-)?|=[=>]?|[>!]=?|:=|:{1,3}|\|[>|]?|&&?|\*\*?|[+\/^$@~?]/,

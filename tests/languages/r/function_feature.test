@@ -31,6 +31,11 @@ f <- function(x) {
 }
 df$col
 (a + b)
+return(x)
+x
+<- function(y) y
+fn <- \
+  (x) x
 
 ----------------------------------------------------
 
@@ -272,7 +277,30 @@ df$col
 	"a ",
 	["operator", "+"],
 	" b",
-	["punctuation", ")"]
+	["punctuation", ")"],
+
+	["function", "return"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+
+	"\r\nx\r\n",
+
+	["operator", "<-"],
+	["keyword", "function"],
+	["punctuation", "("],
+	"y",
+	["punctuation", ")"],
+	" y\r\n",
+
+	["function-variable", "fn"],
+	["operator", "<-"],
+	["keyword", "\\"],
+
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+	" x"
 ]
 
 ----------------------------------------------------

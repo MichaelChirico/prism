@@ -5,6 +5,10 @@ pkg::exported_val
 pkg:::private_val
 `my.pkg`::`my-fn`(x)
 "pkg"::"fn"
+a:b
+if::x
+pkg
+::fn(x)
 
 ----------------------------------------------------
 
@@ -49,7 +53,21 @@ pkg:::private_val
 
 	["string", "\"pkg\""],
 	["operator", "::"],
-	["string", "\"fn\""]
+	["string", "\"fn\""],
+
+	"\r\na",
+	["operator", ":"],
+	"b\r\n",
+
+	["keyword", "if"],
+	["operator", "::"],
+	"x\r\npkg\r\n",
+
+	["operator", "::"],
+	["function", "fn"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"]
 ]
 
 ----------------------------------------------------
