@@ -8,6 +8,12 @@ x %`% y
 `a%b` + `c%d`
 # comment with `backtick`
 "string with `backtick`"
+`a\\` + `b`
+`a"b`
+z <- "a" + "b"
+`a` + `(b)`
+x %`% y %`% z
+``
 
 ----------------------------------------------------
 
@@ -88,7 +94,49 @@ x %`% y
 
 	["comment", "# comment with `backtick`"],
 
-	["string", "\"string with `backtick`\""]
+	["string", "\"string with `backtick`\""],
+
+	["identifier", [
+		["punctuation", "`"],
+		"a\\\\",
+		["punctuation", "`"]
+	]],
+	["operator", "+"],
+	["identifier", [
+		["punctuation", "`"],
+		"b",
+		["punctuation", "`"]
+	]],
+
+	["identifier", [
+		["punctuation", "`"],
+		"a\"b",
+		["punctuation", "`"]
+	]],
+
+	"\r\nz ",
+	["operator", "<-"],
+	["string", "\"a\""],
+	["operator", "+"],
+	["string", "\"b\""],
+
+	["identifier", [
+		["punctuation", "`"],
+		"a",
+		["punctuation", "`"]
+	]],
+	["operator", "+"],
+	["identifier", [
+		["punctuation", "`"],
+		"(b)",
+		["punctuation", "`"]
+	]],
+
+	"\r\nx ",
+	["percent-operator", "%`%"],
+	" y ",
+	["percent-operator", "%`%"],
+	" z\r\n``"
 ]
 
 ----------------------------------------------------
