@@ -16,6 +16,21 @@ s <- "multiline
 #' not a doc comment
 string"
 # @not_roxygen plain comment
+#' @param `a,b`,`c,d` Commas inside backticks.
+#' @param a,b,c Three params.
+#' @param na.rm Dotted param.
+#' @foo_bar @user.name @param_x
+#' @@escaped at start
+x <- 1
+#' Cost in $
+total <- 100
+r"(line 1
+#' not doc
+line 3)"
+`line 1
+#' not doc
+line 3`
+# Section ----
 
 ----------------------------------------------------
 
@@ -107,7 +122,62 @@ string"
 	["operator", "<-"],
 	["string", "\"multiline\r\n#' not a doc comment\r\nstring\""],
 
-	["comment", "# @not_roxygen plain comment"]
+	["comment", "# @not_roxygen plain comment"],
+
+	["doc-comment", [
+		"#' ",
+		["keyword", "@param"],
+		["parameter", [
+			"`a,b`",
+			["punctuation", ","],
+			"`c,d`"
+		]],
+		" Commas inside backticks."
+	]],
+
+	["doc-comment", [
+		"#' ",
+		["keyword", "@param"],
+		["parameter", [
+			"a",
+			["punctuation", ","],
+			"b",
+			["punctuation", ","],
+			"c"
+		]],
+		" Three params."
+	]],
+
+	["doc-comment", [
+		"#' ",
+		["keyword", "@param"],
+		["parameter", ["na.rm"]],
+		" Dotted param."
+	]],
+
+	["doc-comment", ["#' @foo_bar @user.name @param_x"]],
+
+	["doc-comment", ["#' @@escaped at start"]],
+
+	"\r\nx ",
+	["operator", "<-"],
+	["number", "1"],
+
+	["doc-comment", ["#' Cost in $"]],
+
+	"\r\ntotal ",
+	["operator", "<-"],
+	["number", "100"],
+
+	["raw-string", "r\"(line 1\r\n#' not doc\r\nline 3)\""],
+
+	["identifier", [
+		["punctuation", "`"],
+		"line 1\r\n#' not doc\r\nline 3",
+		["punctuation", "`"]
+	]],
+
+	["comment", "# Section ----"]
 ]
 
 ----------------------------------------------------
