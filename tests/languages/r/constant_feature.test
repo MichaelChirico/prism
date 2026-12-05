@@ -1,0 +1,34 @@
+pi
+LETTERS
+letters
+month.abb
+month.name
+base::pi
+pi()
+df$pi
+`pi`
+my.pi letters.x month.abb.x
+T F
+
+----------------------------------------------------
+
+[
+	["constant", "pi"],
+	["constant", "LETTERS"],
+	["constant", "letters"],
+	["constant", "month.abb"],
+	["constant", "month.name"],
+	["namespace", "base"], ["operator", "::"], ["constant", "pi"],
+	["function", "pi"], ["punctuation", "("], ["punctuation", ")"],
+	"\r\ndf", ["operator", "$"], ["property", "pi"],
+	["identifier", [
+		["punctuation", "`"],
+		"pi",
+		["punctuation", "`"]
+	]],
+	"\r\nmy.pi letters.x month.abb.x\r\nT F"
+]
+
+----------------------------------------------------
+
+Checks for base R built-in constants.
