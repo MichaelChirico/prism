@@ -1,0 +1,57 @@
+stats::lm(y ~ x)
+base:::internal_fn(x)
+data.table::fread("a.csv")
+pkg::exported_val
+pkg:::private_val
+`my.pkg`::`my-fn`(x)
+"pkg"::"fn"
+
+----------------------------------------------------
+
+[
+	["namespace", "stats"],
+	["operator", "::"],
+	["function", "lm"],
+	["punctuation", "("],
+	"y ",
+	["operator", "~"],
+	" x",
+	["punctuation", ")"],
+
+	["namespace", "base"],
+	["operator", ":::"],
+	["function", "internal_fn"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+
+	["namespace", "data.table"],
+	["operator", "::"],
+	["function", "fread"],
+	["punctuation", "("],
+	["string", "\"a.csv\""],
+	["punctuation", ")"],
+
+	["namespace", "pkg"],
+	["operator", "::"],
+	"exported_val\r\n",
+
+	["namespace", "pkg"],
+	["operator", ":::"],
+	"private_val\r\n",
+
+	["namespace", "`my.pkg`"],
+	["operator", "::"],
+	["function", "`my-fn`"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+
+	["string", "\"pkg\""],
+	["operator", "::"],
+	["string", "\"fn\""]
+]
+
+----------------------------------------------------
+
+Checks for namespace qualifiers with :: and :::.

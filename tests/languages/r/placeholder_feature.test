@@ -9,7 +9,7 @@ foo_bar _foo foo_ ._ __PHP0__
 [
 	"x ",
 	["operator", "|>"],
-	" lm",
+	["function", "lm"],
 	["punctuation", "("],
 	"y ",
 	["operator", "~"],
@@ -22,7 +22,9 @@ foo_bar _foo foo_ ._ __PHP0__
 	["operator", "|>"],
 	["placeholder", "_"],
 	["operator", "$"],
-	"coefficients\r\nx ",
+	["property", "coefficients"],
+
+	"\r\nx ",
 	["operator", "|>"],
 	["placeholder", "_"],
 	["punctuation", "["],
@@ -42,7 +44,9 @@ foo_bar _foo foo_ ._ __PHP0__
 	["operator", "|>"],
 	["placeholder", "_"],
 	["operator", "@"],
-	"slot\r\nfoo_bar _foo foo_ ._ __PHP0__"
+	["property", "slot"],
+
+	"\r\nfoo_bar _foo foo_ ._ __PHP0__"
 ]
 
 ----------------------------------------------------
