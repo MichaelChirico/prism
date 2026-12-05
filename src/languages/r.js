@@ -7,7 +7,7 @@ export default {
 			greedy: true,
 		},
 		'raw-string': {
-			// R 4.0+ raw strings: r"(...)", R'---[...]---', r"{...}", r"|...|"
+			// R 4.0+ raw strings: r"(...)", R'---[...]---', r"{...}", r"|...|" (see RawStringValue in R src/main/gram.y)
 			pattern:
 				/(?<![.\p{L}\p{N}_])[rR](["'])(-*)(?:\([\s\S]*?\)|\[[\s\S]*?\]|\{[\s\S]*?\}|\|[\s\S]*?\|)\2\1/u,
 			greedy: true,
@@ -46,7 +46,7 @@ export default {
 			pattern: /(?<![.\p{L}\p{N}_])_(?![.\p{L}\p{N}_])/u,
 			alias: 'keyword',
 		},
-		'operator': /->?>?|<(?:=|<?-)?|=[=>]?|[>!]=?|:=|:{1,3}|\|[>|]?|&&?|\*\*?|[+\/^$@~?]/,
+		'operator': /->{0,2}|<(?:=|<?-)?|=[=>]?|[>!]=?|:=|:{1,3}|\|[>|]?|&&?|\*\*?|[+\/^$@~?]/,
 		'punctuation': /[(){}\[\],;]/,
 	},
 };
