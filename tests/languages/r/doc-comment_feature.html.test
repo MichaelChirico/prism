@@ -1,0 +1,11 @@
+#' @param x Input vector.
+#' @export
+
+----------------------------------------------------
+
+<span class="token doc-comment comment">#' <span class="token keyword">@param</span> <span class="token parameter variable">x</span> Input vector.</span>
+<span class="token doc-comment comment">#' <span class="token keyword">@export</span></span>
+
+----------------------------------------------------
+
+Checks that doc comments keep the "comment" class and parameters keep the "variable" class, which themes color.
