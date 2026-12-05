@@ -4,7 +4,7 @@ export default {
 	grammar () {
 		const identBoundaryBefore = /(?<![.\p{L}\p{N}_])/u.source;
 		const identBoundaryAfter = /(?![.\p{L}\p{N}_])/u.source;
-		const syntacticIdent = /(?:\.(?!\d)[\p{L}\p{N}._]*|\p{L}[\p{L}\p{N}._]*)/u.source;
+		const syntacticIdent = /(?:\.(?!\d)|\p{L})[\p{L}\p{N}._]*/u.source;
 		const backtickIdent = /`(?:\\[\s\S]|[^\\`])+`/.source;
 		const anyIdent = `(?:${backtickIdent}|${identBoundaryBefore}${syntacticIdent})`;
 
@@ -74,26 +74,38 @@ export default {
 				alias: 'keyword',
 			},
 			'namespace': {
-				pattern: RegExp(anyIdent + /(?=\s*::)/.source, 'u'),
+				pattern: RegExp(anyIdent + /(?=[\t ]*::)/.source, 'u'),
 				greedy: true,
 			},
 			'function-variable': {
 				pattern: RegExp(
-					anyIdent + /(?=\s*(?:<<?-|:=|=)\s*(?:function(?=\s*\()|\\(?=[\t ]*\()))/.source,
+					anyIdent +
+						/(?=[\t ]*(?:<<?-|:=|=)\s*(?:function(?=\s*\()|\\(?=[\t ]*\()))/.source,
 					'u'
 				),
 				greedy: true,
 				alias: 'function',
 			},
 			'function': {
-				pattern: RegExp(anyIdent + /(?=\s*\()/.source, 'u'),
+				pattern: RegExp(anyIdent + /(?=[\t ]*\()/.source, 'u'),
 				greedy: true,
 			},
-			'property': {
-				pattern: RegExp(/([$@]\s*)/.source + `(?:${backtickIdent}|${syntacticIdent})`, 'u'),
-				lookbehind: true,
-				greedy: true,
-			},
+			'property': [
+				{
+					// Same-line backticked property/slot: df$`if`, df$`a#b`
+					// Uses [\t ]* so lookbehind never crosses newlines out of comments ending in $ or @.
+					pattern: RegExp(/([$@][\t ]*)/.source + backtickIdent, 'u'),
+					lookbehind: true,
+					greedy: true,
+				},
+				{
+					pattern: RegExp(
+						/([$@]\s*)/.source + `(?:${backtickIdent}|${syntacticIdent})`,
+						'u'
+					),
+					lookbehind: true,
+				},
+			],
 			'identifier': {
 				// Backtick-quoted non-syntactic names: `my-fn`, `if`, `%in%`
 				pattern: /`(?:\\[\s\S]|[^\\`])*`/,

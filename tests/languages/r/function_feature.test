@@ -20,6 +20,17 @@ foo.bar = \(x) x
 `%+%` <<- function(a, b) paste0(a, b)
 list(init = function(x) x)
 x <- function_name
+dt[, fn := \(x) x]
+fn <-
+  function(x) x
+x == function(y) y
+`a#b`(x)
+f <- function(x) {
+  y <- x
+  (y + 1)
+}
+df$col
+(a + b)
 
 ----------------------------------------------------
 
@@ -201,7 +212,67 @@ x <- function_name
 
 	"\r\nx ",
 	["operator", "<-"],
-	" function_name"
+	" function_name\r\ndt",
+	["punctuation", "["],
+	["punctuation", ","],
+	["function-variable", "fn"],
+	["operator", ":="],
+	["keyword", "\\"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+	" x",
+	["punctuation", "]"],
+
+	["function-variable", "fn"],
+	["operator", "<-"],
+
+	["keyword", "function"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+	" x\r\nx ",
+	["operator", "=="],
+	["keyword", "function"],
+	["punctuation", "("],
+	"y",
+	["punctuation", ")"],
+	" y\r\n",
+
+	["function", "`a#b`"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+
+	["function-variable", "f"],
+	["operator", "<-"],
+	["keyword", "function"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+	["punctuation", "{"],
+
+	"\r\n  y ",
+	["operator", "<-"],
+	" x\r\n  ",
+
+	["punctuation", "("],
+	"y ",
+	["operator", "+"],
+	["number", "1"],
+	["punctuation", ")"],
+
+	["punctuation", "}"],
+
+	"\r\ndf",
+	["operator", "$"],
+	["property", "col"],
+
+	["punctuation", "("],
+	"a ",
+	["operator", "+"],
+	" b",
+	["punctuation", ")"]
 ]
 
 ----------------------------------------------------
