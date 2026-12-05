@@ -22,29 +22,32 @@ export default {
 			`(?!${reserved}${identBoundaryAfter})` + /(?:\.(?!\d)|\p{L})[\p{L}\p{N}._]*/u.source;
 		const backtickIdent = /`(?:\\[\s\S]|[^\\`])+`/.source;
 		const anyIdent = `(?:${backtickIdent}|${identBoundaryBefore}${syntacticIdent})`;
+		const paramName = `(?:${backtickIdent}|${/[.\p{L}\p{N}_]+/u.source})`;
 
 		return {
 			'doc-comment': {
 				// {roxygen2} documentation comments: #' @param x ... (also ##', ###')
-				pattern: /(^[\t ]*)#+'[^\r\n]*/m,
+				pattern: /(^[\t ]*)#+'.*/m,
 				lookbehind: true,
 				greedy: true,
 				alias: 'comment',
 				inside: {
 					'parameter': {
 						pattern: RegExp(
-							/(^#+'[\t ]*@param[\t ]+)/.source +
-								`(?:${backtickIdent}|[.\\p{L}\\p{N}_]+)(?:,(?:${backtickIdent}|[.\\p{L}\\p{N}_]+))*`,
+							/(^#+'[\t ]*@param[\t ]+)/.source + `${paramName}(?:,${paramName})*`,
 							'u'
 						),
 						lookbehind: true,
 						alias: 'variable',
 						inside: {
-							'punctuation': /,/,
+							'punctuation': {
+								pattern: RegExp(`(^${paramName}),`, 'u'),
+								lookbehind: true,
+							},
 						},
 					},
 					'keyword': {
-						pattern: /(^#+'[\t ]*)@[a-zA-Z\d]+/,
+						pattern: /(^#+'[\t ]*)@[a-zA-Z\d]+(?!\S)/,
 						lookbehind: true,
 					},
 				},
