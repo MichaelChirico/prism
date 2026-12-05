@@ -24,6 +24,31 @@ export default {
 		const anyIdent = `(?:${backtickIdent}|${identBoundaryBefore}${syntacticIdent})`;
 
 		return {
+			'doc-comment': {
+				// {roxygen2} documentation comments: #' @param x ... (also ##', ###')
+				pattern: /(^[\t ]*)#+'[^\r\n]*/m,
+				lookbehind: true,
+				greedy: true,
+				alias: 'comment',
+				inside: {
+					'parameter': {
+						pattern: RegExp(
+							/(^#+'[\t ]*@param[\t ]+)/.source +
+								`(?:${backtickIdent}|[.\\p{L}\\p{N}_]+)(?:,(?:${backtickIdent}|[.\\p{L}\\p{N}_]+))*`,
+							'u'
+						),
+						lookbehind: true,
+						alias: 'variable',
+						inside: {
+							'punctuation': /,/,
+						},
+					},
+					'keyword': {
+						pattern: /(^#+'[\t ]*)@[a-zA-Z\d]+/,
+						lookbehind: true,
+					},
+				},
+			},
 			'comment': {
 				pattern: /#.*/,
 				greedy: true,

@@ -1,0 +1,83 @@
+#' @param x_val Input vector
+#' @export
+`my-fn` <- \(x_val = 1L, ...) {
+  raw_str <- r"--(c:\path\to\file)--"
+  pkg::pub_fn(x_val, ..1) |>
+    lm(y ~ x, data = _) |>
+    _$coefficients
+  dt[, col := obj@slot]
+}
+
+----------------------------------------------------
+
+[
+	["doc-comment", [
+		"#' ",
+		["keyword", "@param"],
+		["parameter", ["x_val"]],
+		" Input vector"
+	]],
+
+	["doc-comment", [
+		"#' ",
+		["keyword", "@export"]
+	]],
+
+	["function-variable", "`my-fn`"],
+	["operator", "<-"],
+	["keyword", "\\"],
+	["punctuation", "("],
+	"x_val ",
+	["operator", "="],
+	["number", "1L"],
+	["punctuation", ","],
+	["ellipsis", "..."],
+	["punctuation", ")"],
+	["punctuation", "{"],
+
+	"\r\n  raw_str ",
+	["operator", "<-"],
+	["raw-string", "r\"--(c:\\path\\to\\file)--\""],
+
+	["namespace", "pkg"],
+	["operator", "::"],
+	["function", "pub_fn"],
+	["punctuation", "("],
+	"x_val",
+	["punctuation", ","],
+	["ellipsis", "..1"],
+	["punctuation", ")"],
+	["operator", "|>"],
+
+	["function", "lm"],
+	["punctuation", "("],
+	"y ",
+	["operator", "~"],
+	" x",
+	["punctuation", ","],
+	" data ",
+	["operator", "="],
+	["placeholder", "_"],
+	["punctuation", ")"],
+	["operator", "|>"],
+
+	["placeholder", "_"],
+	["operator", "$"],
+	["property", "coefficients"],
+
+	"\r\n  dt",
+	["punctuation", "["],
+	["punctuation", ","],
+	" col ",
+	["operator", ":="],
+	" obj",
+	["operator", "@"],
+	["property", "slot"],
+	["punctuation", "]"],
+
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Full R 4.x and roxygen2 example. See #4190.
