@@ -16,6 +16,14 @@ a@b@c
 a$b$c(x)
 `a`$`b`$`c`
 df$fn <- function(x) x
+df$`if` + df$`a#b`
+df$.1 + df$_foo + df$r"(raw)"
+a <- 1 # cost in $
+total <- 100
+  # regex anchor $
+  x <- 1
+a <- 1 # see slot @
+foo <- 1
 
 ----------------------------------------------------
 
@@ -116,7 +124,49 @@ df$fn <- function(x) x
 	["punctuation", "("],
 	"x",
 	["punctuation", ")"],
-	" x"
+	" x\r\ndf",
+	["operator", "$"],
+	["property", "`if`"],
+	["operator", "+"],
+	" df",
+	["operator", "$"],
+	["property", "`a#b`"],
+
+	"\r\ndf",
+	["operator", "$"],
+	["number", ".1"],
+	["operator", "+"],
+	" df",
+	["operator", "$"],
+	"_foo ",
+	["operator", "+"],
+	" df",
+	["operator", "$"],
+	["raw-string", "r\"(raw)\""],
+
+	"\r\na ",
+	["operator", "<-"],
+	["number", "1"],
+	["comment", "# cost in $"],
+
+	"\r\ntotal ",
+	["operator", "<-"],
+	["number", "100"],
+
+	["comment", "# regex anchor $"],
+
+	"\r\n  x ",
+	["operator", "<-"],
+	["number", "1"],
+
+	"\r\na ",
+	["operator", "<-"],
+	["number", "1"],
+	["comment", "# see slot @"],
+
+	"\r\nfoo ",
+	["operator", "<-"],
+	["number", "1"]
 ]
 
 ----------------------------------------------------
