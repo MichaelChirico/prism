@@ -39,13 +39,14 @@ export default {
 		'keyword': [
 			/(?<![.\p{L}\p{N}_])(?:NA|NA_character_|NA_complex_|NA_integer_|NA_real_|NULL|break|else|for|function|if|in|next|repeat|while)(?![.\p{L}\p{N}_])/u,
 			// R 4.1+ shorthand lambda: \(x) x + 1
-			/\\(?=[\t ]*\()/,
+			/\\(?=\s*\()/,
 		],
 		'placeholder': {
 			// R 4.2+ native pipe placeholder: _
 			pattern: /(?<![.\p{L}\p{N}_])_(?![.\p{L}\p{N}_])/u,
 			alias: 'keyword',
 		},
+		// Includes R 4.1+ |> pipe, experimental => pipe-bind (_R_USE_PIPEBIND_), :=, :::, **, and ?
 		'operator': /->{0,2}|<(?:=|<?-)?|=[=>]?|[>!]=?|:=|:{1,3}|\|[>|]?|&&?|\*\*?|[+\/^$@~?]/,
 		'punctuation': /[(){}\[\],;]/,
 	},
