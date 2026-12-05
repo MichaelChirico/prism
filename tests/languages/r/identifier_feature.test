@@ -13,7 +13,11 @@ x %`% y
 z <- "a" + "b"
 `a` + `(b)`
 x %`% y %`% z
-``
+`` + `foo`
+`a``b`
+'string with `backtick`' + `a'b`
+r"(`)" + `r"(a)"`
+x <- `unclosed
 
 ----------------------------------------------------
 
@@ -136,7 +140,49 @@ x %`% y %`% z
 	["percent-operator", "%`%"],
 	" y ",
 	["percent-operator", "%`%"],
-	" z\r\n``"
+	" z\r\n",
+
+	["identifier", [
+		["punctuation", "`"],
+		["punctuation", "`"]
+	]],
+	["operator", "+"],
+	["identifier", [
+		["punctuation", "`"],
+		"foo",
+		["punctuation", "`"]
+	]],
+
+	["identifier", [
+		["punctuation", "`"],
+		"a",
+		["punctuation", "`"]
+	]],
+	["identifier", [
+		["punctuation", "`"],
+		"b",
+		["punctuation", "`"]
+	]],
+
+	["string", "'string with `backtick`'"],
+	["operator", "+"],
+	["identifier", [
+		["punctuation", "`"],
+		"a'b",
+		["punctuation", "`"]
+	]],
+
+	["raw-string", "r\"(`)\""],
+	["operator", "+"],
+	["identifier", [
+		["punctuation", "`"],
+		"r\"(a)\"",
+		["punctuation", "`"]
+	]],
+
+	"\r\nx ",
+	["operator", "<-"],
+	" `unclosed"
 ]
 
 ----------------------------------------------------

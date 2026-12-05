@@ -18,8 +18,8 @@ export default {
 			greedy: true,
 		},
 		'identifier': {
-			// Backtick-quoted syntactic names: `my-fn`, `if`, `%in%`
-			pattern: /`(?:\\[\s\S]|[^\\`])+`/,
+			// Backtick-quoted non-syntactic names: `my-fn`, `if`, `%in%`
+			pattern: /`(?:\\[\s\S]|[^\\`])*`/,
 			greedy: true,
 			inside: {
 				'punctuation': /^`|`$/,
