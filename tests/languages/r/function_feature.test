@@ -1,0 +1,209 @@
+foo(1)
+foo.bar(a, b)
+is.na(x)
+as.function(x)
+for.each(x)
+.Call("c_fn")
+.(a, b)
+hypoténuse(a, b)
+`my-fn`(x)
+`if`(cond, a, b)
+`%in%`(x, y)
+obj$method(x)
+obj$`my method`(x)
+pkg::pub_fn(x)
+if (cond) (1) else (2)
+for (i in (1:5)) while (cond) repeat (x)
+fn <- function(x) x + 1
+`my-fn` <- \(x_val = 1L, ...) x_val
+foo.bar = \(x) x
+`%+%` <<- function(a, b) paste0(a, b)
+list(init = function(x) x)
+x <- function_name
+
+----------------------------------------------------
+
+[
+	["function", "foo"],
+	["punctuation", "("],
+	["number", "1"],
+	["punctuation", ")"],
+
+	["function", "foo.bar"],
+	["punctuation", "("],
+	"a",
+	["punctuation", ","],
+	" b",
+	["punctuation", ")"],
+
+	["function", "is.na"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+
+	["function", "as.function"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+
+	["function", "for.each"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+
+	["function", ".Call"],
+	["punctuation", "("],
+	["string", "\"c_fn\""],
+	["punctuation", ")"],
+
+	["function", "."],
+	["punctuation", "("],
+	"a",
+	["punctuation", ","],
+	" b",
+	["punctuation", ")"],
+
+	["function", "hypoténuse"],
+	["punctuation", "("],
+	"a",
+	["punctuation", ","],
+	" b",
+	["punctuation", ")"],
+
+	["function", "`my-fn`"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+
+	["function", "`if`"],
+	["punctuation", "("],
+	"cond",
+	["punctuation", ","],
+	" a",
+	["punctuation", ","],
+	" b",
+	["punctuation", ")"],
+
+	["function", "`%in%`"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ","],
+	" y",
+	["punctuation", ")"],
+
+	"\r\nobj",
+	["operator", "$"],
+	["function", "method"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+
+	"\r\nobj",
+	["operator", "$"],
+	["function", "`my method`"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+
+	["namespace", "pkg"],
+	["operator", "::"],
+	["function", "pub_fn"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+
+	["keyword", "if"],
+	["punctuation", "("],
+	"cond",
+	["punctuation", ")"],
+	["punctuation", "("],
+	["number", "1"],
+	["punctuation", ")"],
+	["keyword", "else"],
+	["punctuation", "("],
+	["number", "2"],
+	["punctuation", ")"],
+
+	["keyword", "for"],
+	["punctuation", "("],
+	"i ",
+	["keyword", "in"],
+	["punctuation", "("],
+	["number", "1"],
+	["operator", ":"],
+	["number", "5"],
+	["punctuation", ")"],
+	["punctuation", ")"],
+	["keyword", "while"],
+	["punctuation", "("],
+	"cond",
+	["punctuation", ")"],
+	["keyword", "repeat"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+
+	["function-variable", "fn"],
+	["operator", "<-"],
+	["keyword", "function"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+	" x ",
+	["operator", "+"],
+	["number", "1"],
+
+	["function-variable", "`my-fn`"],
+	["operator", "<-"],
+	["keyword", "\\"],
+	["punctuation", "("],
+	"x_val ",
+	["operator", "="],
+	["number", "1L"],
+	["punctuation", ","],
+	["ellipsis", "..."],
+	["punctuation", ")"],
+	" x_val\r\n",
+
+	["function-variable", "foo.bar"],
+	["operator", "="],
+	["keyword", "\\"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+	" x\r\n",
+
+	["function-variable", "`%+%`"],
+	["operator", "<<-"],
+	["keyword", "function"],
+	["punctuation", "("],
+	"a",
+	["punctuation", ","],
+	" b",
+	["punctuation", ")"],
+	["function", "paste0"],
+	["punctuation", "("],
+	"a",
+	["punctuation", ","],
+	" b",
+	["punctuation", ")"],
+
+	["function", "list"],
+	["punctuation", "("],
+	["function-variable", "init"],
+	["operator", "="],
+	["keyword", "function"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+	" x",
+	["punctuation", ")"],
+
+	"\r\nx ",
+	["operator", "<-"],
+	" function_name"
+]
+
+----------------------------------------------------
+
+Checks for function calls and function definitions.

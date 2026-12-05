@@ -11,6 +11,9 @@ export default {
 					identBoundaryAfter,
 				'u'
 			);
+		const syntacticIdent = /(?:\.(?!\d)[\p{L}\p{N}._]*|\p{L}[\p{L}\p{N}._]*)/u.source;
+		const backtickIdent = /`(?:\\[\s\S]|[^\\`])+`/.source;
+		const anyIdent = `(?:${backtickIdent}|${identBoundaryBefore}${syntacticIdent})`;
 
 		return {
 			'comment': {
@@ -31,21 +34,6 @@ export default {
 			'string': {
 				pattern: /(['"])(?:\\[\s\S]|(?!\1)[^\\])*\1/,
 				greedy: true,
-			},
-			'identifier': {
-				// Backtick-quoted non-syntactic names: `my-fn`, `if`, `%in%`
-				pattern: /`(?:\\[\s\S]|[^\\`])*`/,
-				greedy: true,
-				inside: {
-					'punctuation': /^`|`$/,
-				},
-			},
-			'percent-operator': {
-				// Includes user-defined operators
-				// and %%, %*%, %/%, %in%, %o%, %x%
-				pattern: /%[^%\r\n]*%/,
-				greedy: true,
-				alias: 'operator',
 			},
 			'boolean': word(/(?:FALSE|TRUE)/),
 			'ellipsis': {
@@ -70,6 +58,42 @@ export default {
 				// Native pipe placeholder: _
 				pattern: word('_'),
 				alias: 'keyword',
+			},
+			'namespace': {
+				pattern: RegExp(anyIdent + /(?=\s*::)/.source, 'u'),
+				greedy: true,
+			},
+			'function-variable': {
+				pattern: RegExp(
+					anyIdent + /(?=\s*(?:<<?-|:=|=)\s*(?:function(?=\s*\()|\\(?=[\t ]*\()))/.source,
+					'u'
+				),
+				greedy: true,
+				alias: 'function',
+			},
+			'function': {
+				pattern: RegExp(anyIdent + /(?=\s*\()/.source, 'u'),
+				greedy: true,
+			},
+			'property': {
+				pattern: RegExp(/([$@]\s*)/.source + `(?:${backtickIdent}|${syntacticIdent})`, 'u'),
+				lookbehind: true,
+				greedy: true,
+			},
+			'identifier': {
+				// Backtick-quoted non-syntactic names: `my-fn`, `if`, `%in%`
+				pattern: /`(?:\\[\s\S]|[^\\`])*`/,
+				greedy: true,
+				inside: {
+					'punctuation': /^`|`$/,
+				},
+			},
+			'percent-operator': {
+				// Includes user-defined operators
+				// and %%, %*%, %/%, %in%, %o%, %x%
+				pattern: /%[^%\r\n]*%/,
+				greedy: true,
+				alias: 'operator',
 			},
 			// Includes the pipe-bind operator `=>` (_R_USE_PIPEBIND_)
 			'operator': /->{0,2}|<(?:=|<?-)?|=[=>]?|[>!]=?|:=|:{1,3}|\|[>|]?|&&?|\*\*?|[+\/^$@~?]/,

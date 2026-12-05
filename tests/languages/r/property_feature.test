@@ -1,0 +1,124 @@
+df$col
+df$col.name
+df$.hidden
+df$café
+df$`a b`
+df$"quoted col"
+obj@slot
+obj@`my slot`
+x |> _$coefficients
+obj$method(x)
+obj$`my method`(x)
+df$
+  multiline_col
+a$b$c
+a@b@c
+a$b$c(x)
+`a`$`b`$`c`
+df$fn <- function(x) x
+
+----------------------------------------------------
+
+[
+	"df",
+	["operator", "$"],
+	["property", "col"],
+
+	"\r\ndf",
+	["operator", "$"],
+	["property", "col.name"],
+
+	"\r\ndf",
+	["operator", "$"],
+	["property", ".hidden"],
+
+	"\r\ndf",
+	["operator", "$"],
+	["property", "café"],
+
+	"\r\ndf",
+	["operator", "$"],
+	["property", "`a b`"],
+
+	"\r\ndf",
+	["operator", "$"],
+	["string", "\"quoted col\""],
+
+	"\r\nobj",
+	["operator", "@"],
+	["property", "slot"],
+
+	"\r\nobj",
+	["operator", "@"],
+	["property", "`my slot`"],
+
+	"\r\nx ",
+	["operator", "|>"],
+	["placeholder", "_"],
+	["operator", "$"],
+	["property", "coefficients"],
+
+	"\r\nobj",
+	["operator", "$"],
+	["function", "method"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+
+	"\r\nobj",
+	["operator", "$"],
+	["function", "`my method`"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+
+	"\r\ndf",
+	["operator", "$"],
+
+	["property", "multiline_col"],
+
+	"\r\na",
+	["operator", "$"],
+	["property", "b"],
+	["operator", "$"],
+	["property", "c"],
+
+	"\r\na",
+	["operator", "@"],
+	["property", "b"],
+	["operator", "@"],
+	["property", "c"],
+
+	"\r\na",
+	["operator", "$"],
+	["property", "b"],
+	["operator", "$"],
+	["function", "c"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+
+	["identifier", [
+		["punctuation", "`"],
+		"a",
+		["punctuation", "`"]
+	]],
+	["operator", "$"],
+	["property", "`b`"],
+	["operator", "$"],
+	["property", "`c`"],
+
+	"\r\ndf",
+	["operator", "$"],
+	["function-variable", "fn"],
+	["operator", "<-"],
+	["keyword", "function"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+	" x"
+]
+
+----------------------------------------------------
+
+Checks for $ and @ property and slot access.
