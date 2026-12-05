@@ -1,0 +1,96 @@
+`my-fn` <- 1
+`if` + `TRUE` + `123` + `%in%`
+`a#b` + `a"b` + "ok"
+`a\`b`
+`multi
+line`
+x %`% y
+`a%b` + `c%d`
+# comment with `backtick`
+"string with `backtick`"
+
+----------------------------------------------------
+
+[
+	["identifier", [
+		["punctuation", "`"],
+		"my-fn",
+		["punctuation", "`"]
+	]],
+	["operator", "<-"],
+	["number", "1"],
+
+	["identifier", [
+		["punctuation", "`"],
+		"if",
+		["punctuation", "`"]
+	]],
+	["operator", "+"],
+	["identifier", [
+		["punctuation", "`"],
+		"TRUE",
+		["punctuation", "`"]
+	]],
+	["operator", "+"],
+	["identifier", [
+		["punctuation", "`"],
+		"123",
+		["punctuation", "`"]
+	]],
+	["operator", "+"],
+	["identifier", [
+		["punctuation", "`"],
+		"%in%",
+		["punctuation", "`"]
+	]],
+
+	["identifier", [
+		["punctuation", "`"],
+		"a#b",
+		["punctuation", "`"]
+	]],
+	["operator", "+"],
+	["identifier", [
+		["punctuation", "`"],
+		"a\"b",
+		["punctuation", "`"]
+	]],
+	["operator", "+"],
+	["string", "\"ok\""],
+
+	["identifier", [
+		["punctuation", "`"],
+		"a\\`b",
+		["punctuation", "`"]
+	]],
+
+	["identifier", [
+		["punctuation", "`"],
+		"multi\r\nline",
+		["punctuation", "`"]
+	]],
+
+	"\r\nx ",
+	["percent-operator", "%`%"],
+	" y\r\n",
+
+	["identifier", [
+		["punctuation", "`"],
+		"a%b",
+		["punctuation", "`"]
+	]],
+	["operator", "+"],
+	["identifier", [
+		["punctuation", "`"],
+		"c%d",
+		["punctuation", "`"]
+	]],
+
+	["comment", "# comment with `backtick`"],
+
+	["string", "\"string with `backtick`\""]
+]
+
+----------------------------------------------------
+
+Checks for backtick-quoted identifiers.

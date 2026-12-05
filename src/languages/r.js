@@ -17,6 +17,14 @@ export default {
 			pattern: /(['"])(?:\\[\s\S]|(?!\1)[^\\])*\1/,
 			greedy: true,
 		},
+		'identifier': {
+			// Backtick-quoted syntactic names: `my-fn`, `if`, `%in%`
+			pattern: /`(?:\\[\s\S]|[^\\`])+`/,
+			greedy: true,
+			inside: {
+				'punctuation': /^`|`$/,
+			},
+		},
 		'percent-operator': {
 			// Includes user-defined operators
 			// and %%, %*%, %/%, %in%, %o%, %x%
