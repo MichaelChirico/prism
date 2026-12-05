@@ -19,7 +19,17 @@ string"
 #' @param `a,b`,`c,d` Commas inside backticks.
 #' @param a,b,c Three params.
 #' @param na.rm Dotted param.
-#' @foo_bar @user.name @param_x
+#' @foo_bar
+#' @user.name
+#' @param_x arg
+#' @123 not a tag
+#' @param 123 invalid numeric param
+#' @param .1 invalid dot-digit param
+#' @param _foo invalid underscore param
+#' @param if invalid keyword param
+#' @param x-y invalid hyphenated param
+#' @param a,,b invalid double comma
+#' @param `a,b`foo invalid suffix
 #' @@escaped at start
 x <- 1
 #' Cost in $
@@ -155,7 +165,55 @@ line 3`
 		" Dotted param."
 	]],
 
-	["doc-comment", ["#' @foo_bar @user.name @param_x"]],
+	["doc-comment", ["#' @foo_bar"]],
+
+	["doc-comment", ["#' @user.name"]],
+
+	["doc-comment", ["#' @param_x arg"]],
+
+	["doc-comment", ["#' @123 not a tag"]],
+
+	["doc-comment", [
+		"#' ",
+		["keyword", "@param"],
+		" 123 invalid numeric param"
+	]],
+
+	["doc-comment", [
+		"#' ",
+		["keyword", "@param"],
+		" .1 invalid dot-digit param"
+	]],
+
+	["doc-comment", [
+		"#' ",
+		["keyword", "@param"],
+		" _foo invalid underscore param"
+	]],
+
+	["doc-comment", [
+		"#' ",
+		["keyword", "@param"],
+		" if invalid keyword param"
+	]],
+
+	["doc-comment", [
+		"#' ",
+		["keyword", "@param"],
+		" x-y invalid hyphenated param"
+	]],
+
+	["doc-comment", [
+		"#' ",
+		["keyword", "@param"],
+		" a,,b invalid double comma"
+	]],
+
+	["doc-comment", [
+		"#' ",
+		["keyword", "@param"],
+		" `a,b`foo invalid suffix"
+	]],
 
 	["doc-comment", ["#' @@escaped at start"]],
 

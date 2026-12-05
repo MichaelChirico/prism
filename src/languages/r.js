@@ -22,7 +22,7 @@ export default {
 			`(?!${reserved}${identBoundaryAfter})` + /(?:\.(?!\d)|\p{L})[\p{L}\p{N}._]*/u.source;
 		const backtickIdent = /`(?:\\[\s\S]|[^\\`])+`/.source;
 		const anyIdent = `(?:${backtickIdent}|${identBoundaryBefore}${syntacticIdent})`;
-		const paramName = `(?:${backtickIdent}|${/[.\p{L}\p{N}_]+/u.source})`;
+		const paramName = `(?:${backtickIdent}|${syntacticIdent}|${/\.\.\./.source})`;
 
 		return {
 			'doc-comment': {
@@ -34,12 +34,14 @@ export default {
 				inside: {
 					'parameter': {
 						pattern: RegExp(
-							/(^#+'[\t ]*@param[\t ]+)/.source + `${paramName}(?:,${paramName})*`,
+							/(^#+'[\t ]*@param[\t ]+)/.source +
+								`${paramName}(?:,${paramName})*(?!\\S)`,
 							'u'
 						),
 						lookbehind: true,
 						alias: 'variable',
 						inside: {
+							// Non-greedy so `^` re-anchors on each trailing slice after every `,`
 							'punctuation': {
 								pattern: RegExp(`(^${paramName}),`, 'u'),
 								lookbehind: true,
@@ -47,7 +49,7 @@ export default {
 						},
 					},
 					'keyword': {
-						pattern: /(^#+'[\t ]*)@[a-zA-Z\d]+(?!\S)/,
+						pattern: /(^#+'[\t ]*)@[a-zA-Z][a-zA-Z\d]*(?!\S)/,
 						lookbehind: true,
 					},
 				},
