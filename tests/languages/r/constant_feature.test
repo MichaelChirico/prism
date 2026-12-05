@@ -6,8 +6,11 @@ month.name
 base::pi
 pi()
 df$pi
+obj@pi
+pi::foo
+pi <- function(x) x
 `pi`
-my.pi letters.x month.abb.x
+my.pi pi_2 letters.x month.abb.x month_abb PI α.pi
 T F
 pi
 (1 + 2)
@@ -37,13 +40,29 @@ pi
 	["operator", "$"],
 	["property", "pi"],
 
+	"\r\nobj",
+	["operator", "@"],
+	["property", "pi"],
+
+	["namespace", "pi"],
+	["operator", "::"],
+	"foo\r\n",
+
+	["function-variable", "pi"],
+	["operator", "<-"],
+	["keyword", "function"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+	" x\r\n",
+
 	["identifier", [
 		["punctuation", "`"],
 		"pi",
 		["punctuation", "`"]
 	]],
 
-	"\r\nmy.pi letters.x month.abb.x\r\nT F\r\n",
+	"\r\nmy.pi pi_2 letters.x month.abb.x month_abb PI α.pi\r\nT F\r\n",
 
 	["constant", "pi"],
 

@@ -143,12 +143,7 @@ export default {
 				alias: 'keyword',
 			},
 			// Base R built-in constants (?Constants)
-			'constant': RegExp(
-				identBoundaryBefore +
-					/(?:LETTERS|letters|month\.(?:abb|name)|pi)/.source +
-					identBoundaryAfter,
-				'u'
-			),
+			'constant': word(/(?:LETTERS|letters|month\.(?:abb|name)|pi)/),
 			// Includes the pipe-bind operator `=>` (_R_USE_PIPEBIND_)
 			'operator': /->{0,2}|<(?:=|<?-)?|=[=>]?|[>!]=?|:=|:{1,3}|\|[>|]?|&&?|\*\*?|[+\/^$@~?]/,
 			'punctuation': /[(){}\[\],;]/,
