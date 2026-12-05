@@ -1,0 +1,115 @@
+#' Summary line
+#'
+#' @param x Input vector.
+#' @param a,b Multiple parameters.
+#' @param `my-arg`,`other` Backticked parameters.
+#' @param ... Additional arguments.
+#' @return A value.
+#' @export
+##' @S3method print foo
+###' @rdname helper
+  #' @param indented Indented roxygen2 comment.
+#' Contact user@example.com or @@escaped or @ lone
+#' @paramFoo not a param tag
+x <- 1 #' trailing comment is not roxygen2
+s <- "multiline
+#' not a doc comment
+string"
+# @not_roxygen plain comment
+
+----------------------------------------------------
+
+[
+	["doc-comment", ["#' Summary line"]],
+
+	["doc-comment", ["#'"]],
+
+	["doc-comment", [
+		"#' ",
+		["keyword", "@param"],
+		["parameter", ["x"]],
+		" Input vector."
+	]],
+
+	["doc-comment", [
+		"#' ",
+		["keyword", "@param"],
+		["parameter", [
+			"a",
+			["punctuation", ","],
+			"b"
+		]],
+		" Multiple parameters."
+	]],
+
+	["doc-comment", [
+		"#' ",
+		["keyword", "@param"],
+		["parameter", [
+			"`my-arg`",
+			["punctuation", ","],
+			"`other`"
+		]],
+		" Backticked parameters."
+	]],
+
+	["doc-comment", [
+		"#' ",
+		["keyword", "@param"],
+		["parameter", ["..."]],
+		" Additional arguments."
+	]],
+
+	["doc-comment", [
+		"#' ",
+		["keyword", "@return"],
+		" A value."
+	]],
+
+	["doc-comment", [
+		"#' ",
+		["keyword", "@export"]
+	]],
+
+	["doc-comment", [
+		"##' ",
+		["keyword", "@S3method"],
+		" print foo"
+	]],
+
+	["doc-comment", [
+		"###' ",
+		["keyword", "@rdname"],
+		" helper"
+	]],
+
+	["doc-comment", [
+		"#' ",
+		["keyword", "@param"],
+		["parameter", ["indented"]],
+		" Indented roxygen2 comment."
+	]],
+
+	["doc-comment", ["#' Contact user@example.com or @@escaped or @ lone"]],
+
+	["doc-comment", [
+		"#' ",
+		["keyword", "@paramFoo"],
+		" not a param tag"
+	]],
+
+	"\r\nx ",
+	["operator", "<-"],
+	["number", "1"],
+	["comment", "#' trailing comment is not roxygen2"],
+
+	"\r\ns ",
+	["operator", "<-"],
+	["string", "\"multiline\r\n#' not a doc comment\r\nstring\""],
+
+	["comment", "# @not_roxygen plain comment"]
+]
+
+----------------------------------------------------
+
+Checks for roxygen2 documentation comments and tags.
