@@ -9,24 +9,49 @@ df$pi
 `pi`
 my.pi letters.x month.abb.x
 T F
+pi
+(1 + 2)
 
 ----------------------------------------------------
 
 [
 	["constant", "pi"],
+
 	["constant", "LETTERS"],
+
 	["constant", "letters"],
+
 	["constant", "month.abb"],
+
 	["constant", "month.name"],
-	["namespace", "base"], ["operator", "::"], ["constant", "pi"],
-	["function", "pi"], ["punctuation", "("], ["punctuation", ")"],
-	"\r\ndf", ["operator", "$"], ["property", "pi"],
+
+	["namespace", "base"],
+	["operator", "::"],
+	["constant", "pi"],
+
+	["function", "pi"],
+	["punctuation", "("],
+	["punctuation", ")"],
+
+	"\r\ndf",
+	["operator", "$"],
+	["property", "pi"],
+
 	["identifier", [
 		["punctuation", "`"],
 		"pi",
 		["punctuation", "`"]
 	]],
-	"\r\nmy.pi letters.x month.abb.x\r\nT F"
+
+	"\r\nmy.pi letters.x month.abb.x\r\nT F\r\n",
+
+	["constant", "pi"],
+
+	["punctuation", "("],
+	["number", "1"],
+	["operator", "+"],
+	["number", "2"],
+	["punctuation", ")"]
 ]
 
 ----------------------------------------------------
