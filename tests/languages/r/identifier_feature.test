@@ -104,7 +104,7 @@ x <- `unclosed
 		["punctuation", "`"]
 	]],
 
-	"\r\nrename",
+	["function", "rename"],
 	["punctuation", "("],
 	["identifier", [
 		["punctuation", "`"],
